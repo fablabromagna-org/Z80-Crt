@@ -405,4 +405,4 @@ tutte compatibili:
 
 Dettagli in [docs/TERZE_PARTI.md](docs/TERZE_PARTI.md).
 
-Progetto del **FabLab Romagna A.P.S.**, 2026.
+Progetto di **FabLab Romagna A.P.S.**, 2026 realizzato con Anthropic Claude da maurizio.conti@fablabromagna.org 11 dicembre 2026
