@@ -4,8 +4,8 @@
 
 1. Doppio clic su `Z80-Crt\tools\prepara_venv.bat`: crea il Python privato
    `Z80-Crt\.venv` con pyserial. Il Python di sistema non viene toccato.
-2. Se Z80-Crt non e' in `C:\Users\maurizio\Desktop\Claude\Z80-Crt`, o la scheda
-   non e' su COM10, correggi `z80crt.home` e `z80crt.porta` in
+2. Scrivi dove si trova Z80-Crt in `z80crt.home` e, se la scheda
+   non e' su COM10, la porta in `z80crt.porta`, nel file
    `.vscode\settings.json` di questo modello.
 
 ## Per ogni programma nuovo

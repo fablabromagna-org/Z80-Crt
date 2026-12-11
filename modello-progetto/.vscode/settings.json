@@ -1,7 +1,7 @@
 {
     // --- Z80-Crt: dove sta il progetto e su che porta e' la scheda -----------
     // (VS Code le segnala in grigio come "impostazioni sconosciute": e' normale)
-    "z80crt.home": "C:\\Users\\maurizio\\Desktop\\Claude\\Z80-Crt",
+    "z80crt.home": "C:\\percorso\\di\\Z80-Crt",          // <-- da cambiare: dove hai scaricato Z80-Crt
     "z80crt.porta": "COM10",
 
     // --- sorgenti Z80 colorati con la sintassi sjasmplus ----------------------
