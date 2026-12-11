@@ -1,0 +1,8 @@
+{
+    // VS Code le propone all'apertura della cartella
+    "recommendations": [
+        "mborik.z80-macroasm",
+        "spencerwmiles.vscode-task-buttons",
+        "theNestruo.z80-asm-meter"
+    ]
+}

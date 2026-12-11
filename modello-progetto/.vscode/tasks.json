@@ -1,0 +1,70 @@
+{
+    // Attivita' Z80-Crt. Usano il Python privato di Z80-Crt (.venv) e lo
+    // script tools/z80run.py. Le impostazioni sono in settings.json.
+    "version": "2.0.0",
+    "options": {
+        "env": { "PYTHONUTF8": "1" }
+    },
+    "tasks": [
+        {
+            "label": "Z80: Compila",
+            "type": "process",
+            "command": "${config:z80crt.home}\\.venv\\Scripts\\python.exe",
+            "args": ["${config:z80crt.home}\\tools\\z80run.py", "${file}", "--asm-only"],
+            "group": { "kind": "build", "isDefault": true },
+            "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+            "problemMatcher": {
+                "owner": "z80crt",
+                "source": "sjasmplus",
+                "fileLocation": ["autoDetect", "${fileDirname}"],
+                "pattern": {
+                    "regexp": "^(.*?)\\((\\d+)\\):\\s+(error|warning):\\s+(.*)$",
+                    "file": 1, "line": 2, "severity": 3, "message": 4
+                }
+            }
+        },
+        {
+            "label": "Z80: Carica",
+            "type": "process",
+            "command": "${config:z80crt.home}\\.venv\\Scripts\\python.exe",
+            "args": ["${config:z80crt.home}\\tools\\z80run.py", "${file}",
+                     "--port", "${config:z80crt.porta}", "--no-go", "--no-term"],
+            "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+            "problemMatcher": {
+                "owner": "z80crt",
+                "source": "sjasmplus",
+                "fileLocation": ["autoDetect", "${fileDirname}"],
+                "pattern": {
+                    "regexp": "^(.*?)\\((\\d+)\\):\\s+(error|warning):\\s+(.*)$",
+                    "file": 1, "line": 2, "severity": 3, "message": 4
+                }
+            }
+        },
+        {
+            "label": "Z80: Esegui",
+            "type": "process",
+            "command": "${config:z80crt.home}\\.venv\\Scripts\\python.exe",
+            "args": ["${config:z80crt.home}\\tools\\z80run.py", "${file}",
+                     "--port", "${config:z80crt.porta}"],
+            "group": { "kind": "test", "isDefault": true },
+            "presentation": { "reveal": "always", "focus": true, "panel": "shared", "clear": true },
+            "problemMatcher": {
+                "owner": "z80crt",
+                "source": "sjasmplus",
+                "fileLocation": ["autoDetect", "${fileDirname}"],
+                "pattern": {
+                    "regexp": "^(.*?)\\((\\d+)\\):\\s+(error|warning):\\s+(.*)$",
+                    "file": 1, "line": 2, "severity": 3, "message": 4
+                }
+            }
+        },
+        {
+            "label": "Z80: Terminale",
+            "type": "process",
+            "command": "${config:z80crt.home}\\.venv\\Scripts\\python.exe",
+            "args": ["${config:z80crt.home}\\tools\\z80run.py", "--port", "${config:z80crt.porta}"],
+            "presentation": { "reveal": "always", "focus": true, "panel": "shared", "clear": true },
+            "problemMatcher": []
+        }
+    ]
+}

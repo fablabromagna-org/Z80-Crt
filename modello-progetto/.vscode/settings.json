@@ -1,0 +1,24 @@
+{
+    // --- Z80-Crt: dove sta il progetto e su che porta e' la scheda -----------
+    // (VS Code le segnala in grigio come "impostazioni sconosciute": e' normale)
+    "z80crt.home": "C:\\Users\\maurizio\\Desktop\\Claude\\Z80-Crt",
+    "z80crt.porta": "COM10",
+
+    // --- sorgenti Z80 colorati con la sintassi sjasmplus ----------------------
+    "files.associations": {
+        "*.z80": "z80-macroasm",
+        "*.inc": "z80-macroasm"
+    },
+    "files.exclude": {
+        "build": true
+    },
+
+    // --- pulsanti nella barra di stato (estensione "Task Buttons") ------------
+    "VsCodeTaskButtons.showCounter": false,
+    "VsCodeTaskButtons.tasks": [
+        { "label": "$(tools) Compila",       "task": "Z80: Compila",   "tooltip": "Assembla il file aperto" },
+        { "label": "$(cloud-upload) Carica", "task": "Z80: Carica",    "tooltip": "Assembla e carica nello Z80, senza avviare" },
+        { "label": "$(play) Esegui",         "task": "Z80: Esegui",    "tooltip": "Assembla, carica, avvia e apre il terminale" },
+        { "label": "$(terminal) Terminale",  "task": "Z80: Terminale", "tooltip": "Solo terminale (Ctrl+X per uscire)" }
+    ]
+}

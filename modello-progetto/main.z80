@@ -1,0 +1,41 @@
+; =============================================================================
+; Il mio programma per lo Z80-Crt
+;
+;   Pulsanti nella barra in basso:  Compila  Carica  Esegui  Terminale
+;   (Ctrl+Shift+B compila). Nel terminale si esce con Ctrl+X.
+;
+; La RAM libera va da 8000h a FDFFh. Il programma torna al monitor con RET.
+; Le routine disponibili (MON_PUTS, MON_COLOR, ...) sono in monitor.inc.
+; =============================================================================
+            include "monitor.inc"
+
+            org  8000h
+
+start:      call MON_CLS
+            ld   a,(BLU << 4) | GIALLO      ; giallo su blu
+            call MON_COLOR
+            ld   hl,titolo
+            call MON_PUTS
+            ld   a,GRIGIO                   ; torna al grigio su nero
+            call MON_COLOR
+            call MON_CRLF
+
+            ld   b,1                        ; i colori del testo da 1 a 15
+.giro:      ld   a,b
+            call MON_COLOR
+            ld   hl,riga
+            call MON_PUTS
+            ld   a,b
+            call MON_PHEX2
+            call MON_CRLF
+            inc  b
+            ld   a,b
+            cp   16
+            jr   nz,.giro
+
+            ld   a,GRIGIO
+            call MON_COLOR
+            ret                             ; torna al monitor
+
+titolo:     db   " Ciao! Questo e' il mio programma ",0
+riga:       db   "  colore ",0

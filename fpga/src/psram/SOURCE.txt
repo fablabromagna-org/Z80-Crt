@@ -1,0 +1,3 @@
+psram_controller.v - controller PSRAM/HyperRAM per Tang Nano 9K
+Autore: Feng Zhou, 2022 - https://github.com/zf3/psram-tang-nano-9k
+Licenza: Apache-2.0 (vedi LICENSE.txt). Copiato senza modifiche.

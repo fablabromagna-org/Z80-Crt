@@ -1,0 +1,32 @@
+# ambiente Python e cache
+.venv/
+__pycache__/
+*.pyc
+
+# file generati dalla build (FPGA e programmi)
+fpga/build/
+build/
+
+# strumenti da scaricare a parte (vedi README)
+tools/sjasmplus*/
+tools/*.zip
+
+# materiale da non pubblicare
+Docs/*.pdf
+Claude outputs/
+Progetto1/
+
+# vecchi STL della v1 del contenitore
+contenitore/retro.stl
+contenitore/retro_v8.stl
+contenitore/leggio_v1.stl
+
+# simulazione
+sim/*.vvp
+sim/*.vcd
+sim/frame.ppm
+
+# sistema
+Thumbs.db
+desktop.ini
+.DS_Store
