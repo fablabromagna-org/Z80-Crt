@@ -122,7 +122,17 @@ in `top.v` lo collega allo Z80:
   (`req_t` / `ack_t`).
 
 **Quanto costa?** Il benchmark `sw/esempi/bench_ram.asm` esegue 10 volte il
-crivello di Eratostene della rivista BYTE (1981, 8190 elementi):
+crivello di Eratostene da 8190 elementi pubblicato da Jim Gilbreath su BYTE
+(["A High-Level Language Benchmark", settembre 1981, pag. 180](https://archive.org/details/byte-magazine-1981-09/page/180/mode/2up)),
+diventato per anni il confronto standard tra linguaggi e computer:
+
+> **Una curiosità.** Il numero di BYTE con il benchmark del crivello, settembre
+> 1981, aveva in copertina il tema del mese: *Artificial Intelligence*. Una
+> telecamera legge *Guerra e pace* e il testo compare sullo schermo di un
+> terminale: allora era un sogno da illustrazione. Quarantacinque anni dopo,
+> Z80-Crt è stato progettato da una persona insieme a un'intelligenza
+> artificiale (Claude, di Anthropic) e il primo confronto di prestazioni del nostro
+> Z80 l'abbiamo fatto proprio con il programma pubblicato in quel numero.
 
 | Configurazione | Tempo | |
 |---|---|---|
