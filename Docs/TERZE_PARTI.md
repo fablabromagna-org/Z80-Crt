@@ -20,7 +20,7 @@ mantengono la loro licenza originale.
   (generati con `tools/make_font10.py` e `tools/make_font.py` dai font
   console Terminus `Uni2-Terminus*.psf.gz`)
 - Autore: Dimitar Toshkov Zhekov
-- Licenza: SIL Open Font License 1.1 (`docs/OFL-Terminus.txt`)
+- Licenza: SIL Open Font License 1.1 (`Docs/OFL-Terminus.txt`)
 - Modifiche: conversione in esadecimale per le ROM dell'FPGA; i caratteri
   DBh-DFh (blocchi) e B2h sono disegnati dallo script.
 

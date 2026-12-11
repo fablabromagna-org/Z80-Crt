@@ -251,7 +251,7 @@ python build.py --term COM10 apre anche il terminale (si esce con Ctrl+X)
 `build.py` genera i file per Gowin, lancia la sintesi con `gw_sh` e programma
 la scheda con `programmer_cli`. Le difficoltà incontrate con Gowin (core T80
 sintetizzato male, BSRAM a doppia porta, pin SSPI, cavo giusto per la flash)
-sono raccolte in [docs/NOTE_GOWIN.md](docs/NOTE_GOWIN.md).
+sono raccolte in [Docs/NOTE_GOWIN.md](Docs/NOTE_GOWIN.md).
 
 ### I programmi: un clic da VS Code
 
@@ -346,7 +346,7 @@ tools/prepara_venv.bat       ambiente Python privato
 modello-progetto/            cartella da copiare per lavorare in VS Code
 sim/                         simulazione con iverilog
 contenitore/                 OpenSCAD e STL della scatola
-docs/                        note tecniche
+Docs/                        note tecniche
 img/                         immagini di questo README
 ```
 
@@ -403,6 +403,6 @@ tutte compatibili:
 | Font Terminus (`fpga/src/font*.hex`) | Dimitar Zhekov | SIL Open Font License 1.1 |
 | sjasmplus (non incluso, da scaricare) | z00m128 e altri | BSD-3-Clause |
 
-Dettagli in [docs/TERZE_PARTI.md](docs/TERZE_PARTI.md).
+Dettagli in [Docs/TERZE_PARTI.md](Docs/TERZE_PARTI.md).
 
 Progetto di **FabLab Romagna A.P.S.**, 2026 realizzato con Anthropic Claude da maurizio.conti@fablabromagna.org 11 dicembre 2026
