@@ -39,14 +39,15 @@ letto, capito e modificato, dal Verilog della CPU fino alla scatola stampata in 
 
 1. [L'hardware dentro l'FPGA](#lhardware-dentro-lfpga)
 2. [Le memorie della Tang Nano 9K](#le-memorie-della-tang-nano-9k)
-3. [Mappa di memoria e porte](#mappa-di-memoria-e-porte)
-4. [Il video](#il-video)
-5. [Il monitor](#il-monitor)
-6. [Workflow: dal PC alla scheda](#workflow-dal-pc-alla-scheda)
-7. [Il contenitore](#il-contenitore)
-8. [Struttura del repository](#struttura-del-repository)
-9. [Sviluppi futuri](#sviluppi-futuri)
-10. [Licenze e crediti](#licenze-e-crediti)
+3. [Un po' di benchmark](#un-po-di-benchmark)
+4. [Mappa di memoria e porte](#mappa-di-memoria-e-porte)
+5. [Il video](#il-video)
+6. [Il monitor](#il-monitor)
+7. [Workflow: dal PC alla scheda](#workflow-dal-pc-alla-scheda)
+8. [Il contenitore](#il-contenitore)
+9. [Struttura del repository](#struttura-del-repository)
+10. [Sviluppi futuri](#sviluppi-futuri)
+11. [Licenze e crediti](#licenze-e-crediti)
 
 ---
 
@@ -126,14 +127,6 @@ crivello di Eratostene da 8190 elementi pubblicato da Jim Gilbreath su BYTE
 (["A High-Level Language Benchmark", settembre 1981, pag. 180](https://archive.org/details/byte-magazine-1981-09/page/180/mode/2up)),
 diventato per anni il confronto standard tra linguaggi e computer:
 
-> **Una curiosità.** Il numero di BYTE con il benchmark del crivello, settembre
-> 1981, aveva in copertina il tema del mese: *Artificial Intelligence*. Una
-> telecamera legge *Guerra e pace* e il testo compare sullo schermo di un
-> terminale: allora era un sogno da illustrazione. Quarantacinque anni dopo,
-> Z80-Crt è stato progettato da una persona insieme a un'intelligenza
-> artificiale (Claude, di Anthropic) e il primo confronto di prestazioni del nostro
-> Z80 l'abbiamo fatto proprio con il programma pubblicato in quel numero.
-
 | Configurazione | Tempo | |
 |---|---|---|
 | Tutto in BSRAM | 3554 ms | riferimento |
@@ -147,6 +140,59 @@ alla velocità piena. È lo stesso motivo per cui i computer veri hanno una cach
 
 Il test completo della PSRAM (`sw/esempi/psram_test.asm`) scrive e rilegge
 4064 KB senza errori.
+
+---
+
+## Un po' di benchmark
+
+Il crivello di Eratostene di Jim Gilbreath
+(["A High-Level Language Benchmark", BYTE, settembre 1981, pag. 180](https://archive.org/details/byte-magazine-1981-09/page/180/mode/2up))
+è stato per anni il modo standard di confrontare linguaggi e computer.
+Nell'articolo ci sono due tabelle
+([pag. 192](https://archive.org/details/byte-magazine-1981-09/page/192/mode/2up)):
+una con i computer a 8 bit, quasi tutti Z80, e una con le macchine "grandi".
+I tempi sono per **10 iterazioni**, gli stessi di `sw/esempi/bench_ram.asm`,
+e gli Z80 dell'articolo girano **a 4 MHz senza stati di attesa**.
+
+**Contro gli 8 bit.** La tabella 2 ha solo linguaggi ad alto livello: il più
+veloce è il PL/I-80 di Digital Research con 14,0 s, il Microsoft MBASIC
+impiega 1920 s, il Microsoft COBOL 5115 s. Z80-Crt in assembler fa 3,55 s.
+
+**Contro le macchine "grandi".** La tabella 3 contiene anche le versioni in
+assembler. Ecco dove si inserisce Z80-Crt (Z80 a 8,1 MHz):
+
+| Sistema | Secondi |
+|---|---|
+| Assembler 68000, 8 MHz | 1,12 |
+| C, PDP-11/70 | 1,52 |
+| Assembler 8086, 8 MHz | 1,90 |
+| Pascal NBS, PDP-11/70 | 2,60 |
+| C Onyx (UNIX), Z8000 | 3,20 |
+| **Z80-Crt, tutto in BSRAM** | **3,55** |
+| **Z80-Crt, codice nella RAM veloce, dati in PSRAM** | **3,60** |
+| Assembler 8088, 5 MHz (la CPU del PC IBM) | 4,00 |
+| Pascal NBS, PDP-11/60 | 4,50 |
+| **Z80-Crt, tutto in PSRAM** | **4,97** |
+| C, PDP-11/40 | 6,10 |
+| Assembler Z80, 4 MHz | 6,80 |
+
+**La controprova.** Riportato a 4 MHz, il tempo di Z80-Crt diventa circa
+7,2 s (3,554 × 8,1 / 4), contro i 6,80 dello Z80 in assembler
+dell'articolo: il TV80 si comporta come uno Z80 vero dell'epoca, e il listato
+di Gilbreath era solo un po' più ottimizzato del nostro.
+
+**E senza freno?** Il TV80 regge 32,4 MHz. Con il codice in BSRAM, in
+proporzione, il crivello impiegherebbe circa 0,9 s, davanti anche al 68000 in
+assembler. È un conto, non una misura: sarà la prova da fare quando la
+velocità della CPU diventerà selezionabile da software.
+
+> **Una curiosità.** Il numero di BYTE con il benchmark del crivello, settembre
+> 1981, aveva in copertina il tema del mese: *Artificial Intelligence*. Una
+> telecamera legge *Guerra e pace* e il testo compare sullo schermo di un
+> terminale: allora era un sogno da illustrazione. Quarantacinque anni dopo,
+> Z80-Crt è stato progettato da una persona insieme a un'intelligenza
+> artificiale (Claude, di Anthropic) e il primo confronto di prestazioni del nostro
+> Z80 l'abbiamo fatto proprio con il programma pubblicato in quel numero.
 
 ---
 
